@@ -28,7 +28,18 @@ page('index.html','跨场景调研','设计思维课程 / AI HARDWARE STUDIES','
 <section class="edition" id="case"><div class="split-head"><div><p class="eyebrow">01 / CURATED CASES</p><h2>精选案例</h2></div><a class="quiet-link" href="cases.html">进入案例档案 ↗</a></div><div id="featured" aria-live="polite"></div></section>
 <section class="edition"><div class="split-head"><div><p class="eyebrow">02 / FIELD GUIDE</p><h2>从哪里读起？</h2></div></div>
 <div class="entry-grid"><a href="cases.html"><b>01</b><h3>看一个产品</h3><p>从外观和操作入手，读案例卡里的观察、原因与设计启示。</p><span>案例与观点 ↗</span></a><a href="scenes.html"><b>02</b><h3>看一类人怎么用</h3><p>从四大场景进入 44 个细分场景，顺着原导图回到关联案例。</p><span>场景与用户 ↗</span></a><a href="library.html"><b>03</b><h3>回到资料</h3><p>查看五位成员的数据包、资料获取渠道和文献索引。</p><span>资料库 ↗</span></a></div></section>
-<section class="edition takeaway"><p class="eyebrow">03 / DESIGN TAKEAWAY</p><h2>该介入时出现，其余时候退到背景里</h2><p>伴学案例把反馈收在短促的动作里；办公观点卡提出，会议待办应保留原话，由记录者确认后再转发。两条线索都指向同一个原型问题：设备什么时候该介入，控制权怎样交还给人？</p><a class="quiet-link" href="cases.html?view=opinions">去看组员的观点卡 ↗</a></section>''',True)
+<section class="edition personal-pages" id="personal-pages" aria-labelledby="personal-pages-title">
+<div class="split-head"><div><p class="eyebrow">03 / MEMBER PAGES</p><h2 id="personal-pages-title">个人网页</h2></div><p class="personal-summary"><b>1</b> 个已链接<span>·</span><b>4</b> 个未链接</p></div>
+<p class="personal-intro">五位组员各自的个人网页入口。已经上线的可以直接点开，其余四位暂时标为“未链接”。</p>
+<ul class="personal-grid" aria-label="组员个人网页">
+<li><a class="personal-card personal-card--live" href="personal/index.html" aria-label="打开张宇旋的个人网页：弧光 ARC-01 骑行接力跟拍系统"><span class="personal-meta"><span class="personal-index">MEMBER 01</span><span class="personal-badge personal-badge--live"><i></i>已链接</span></span><span class="personal-info"><strong>张宇旋</strong><small>弧光 ARC-01 · 骑行接力跟拍系统</small></span><span class="personal-action">进入个人网页 <i aria-hidden="true">↗</i></span></a></li>
+<li><div class="personal-card personal-card--pending"><span class="personal-meta"><span class="personal-index">MEMBER 02</span></span><span class="personal-info"><strong>蔡紫璇</strong><small>个人网页</small></span><span class="personal-unlinked"><i></i>未链接</span></div></li>
+<li><div class="personal-card personal-card--pending"><span class="personal-meta"><span class="personal-index">MEMBER 03</span></span><span class="personal-info"><strong>汪觉义</strong><small>个人网页</small></span><span class="personal-unlinked"><i></i>未链接</span></div></li>
+<li><div class="personal-card personal-card--pending"><span class="personal-meta"><span class="personal-index">MEMBER 04</span></span><span class="personal-info"><strong>李泽星</strong><small>个人网页</small></span><span class="personal-unlinked"><i></i>未链接</span></div></li>
+<li><div class="personal-card personal-card--pending"><span class="personal-meta"><span class="personal-index">MEMBER 05</span></span><span class="personal-info"><strong>邹忠胜</strong><small>个人网页</small></span><span class="personal-unlinked"><i></i>未链接</span></div></li>
+</ul>
+</section>
+<section class="edition takeaway"><p class="eyebrow">04 / DESIGN TAKEAWAY</p><h2>该介入时出现，其余时候退到背景里</h2><p>伴学案例把反馈收在短促的动作里；办公观点卡提出，会议待办应保留原话，由记录者确认后再转发。两条线索都指向同一个原型问题：设备什么时候该介入，控制权怎样交还给人？</p><a class="quiet-link" href="cases.html?view=opinions">去看组员的观点卡 ↗</a></section>''',True)
 
 page('cases.html','案例与观点','01 / CASE ARCHIVE','按成员、产品或编号找案例。案例保留观察、原因和启示；观点单独阅读。','''
 <div class="view-tabs" aria-label="案例或观点"><button type="button" data-view="cases">案例档案</button><button type="button" data-view="opinions">观点卡</button></div>

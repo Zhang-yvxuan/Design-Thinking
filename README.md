@@ -22,5 +22,6 @@
 ## 维护
 
 - `build_pages.py` 用于重建四个 HTML 的导航和页面骨架。
+- 首页的「个人网页」成员栏同样由 `build_pages.py` 生成：张宇旋的卡片直链 `personal/index.html`（弧光 ARC-01）；其余四位组员当前显示「未链接」。后续组员提供个人网页地址后，改 `build_pages.py` 对应卡片再重新运行即可。
 - `build_content.py` 从原观点卡、场景资料、成员数据包和 `data.json` 的基础索引构建各页数据。`data.json` 是构建输入，浏览器不请求它。
 - 如需更新原卡配图，先运行 `build_case_media.py`，再运行 `build_content.py`。这两步需要保留站点与任务材料的相对目录位置，并使用包含 Pillow、pypdf、python-docx 和 python-pptx 的 Python。
