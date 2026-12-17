@@ -3,450 +3,750 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RideFollow · 让镜头只跟着你选的那一个</title>
-  <meta name="description" content="RideFollow：为骑行团队设计的掌上跟拍飞行相机。从 B2.1 骑行与旅行跟拍的用户研究出发，到快换电池、人物锁定与找回、可见状态三个核心模块，以及可运行的交互原型。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231e5d48'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23fffdf8' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23c96b3b'/%3E%3C/svg%3E">
+  <title>弧光 ARC-01｜换机，不换镜头里的你 · 骑行接力跟拍系统</title>
+  <meta name="description" content="弧光 ARC-01 骑行接力跟拍系统：从一次设计思维课程研究出发，用三架四涵道概念机接力守住同一段骑行。含设计过程、二维调度仿真数据回放、飞手平板交互原型与《天穹之眼》概念图库。">
+  <meta name="theme-color" content="#07131d">
+  <meta property="og:title" content="弧光 ARC-01｜换机，不换镜头里的你">
+  <meta property="og:description" content="三机轮转跟拍系统 · 设计思维个人课程设计 · 张宇旋。">
+  <meta property="og:image" content="assets/img/hero-arc01.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%2307131d'/%3E%3Cg fill='none' stroke='%23f5f0e6' stroke-width='3.5'%3E%3Ccircle cx='21' cy='21' r='8'/%3E%3Ccircle cx='43' cy='21' r='8'/%3E%3Ccircle cx='21' cy='43' r='8'/%3E%3Ccircle cx='43' cy='43' r='8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ff855b'/%3E%3C/svg%3E">
+  <!-- Fonts are embedded as data URIs in this local stylesheet so double-clicked file:// pages avoid cross-origin font blocking. -->
+  <link rel="stylesheet" href="assets/fonts/fonts-embedded.css">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header class="site-nav" id="top">
-    <div class="wrap nav-inner">
-      <a class="brand" href="index.html" aria-label="RideFollow 首页">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="brand-name">RideFollow</span>
-        <span class="brand-sub">骑行跟拍机</span>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="弧光 ARC-01，回到页面顶部">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.2"/><circle cx="33" cy="11" r="6.2"/>
+          <circle cx="11" cy="33" r="6.2"/><circle cx="33" cy="33" r="6.2"/>
+          <path d="M15.4 18.2 22 22.6l6.6-4.4M15.4 26 22 22.6l6.6 3.4"/>
+          <circle cx="22" cy="22.4" r="2.55" class="brand-core"/>
+        </svg>
+        <span class="brand-words"><span class="brand-hand">弧光</span><span class="brand-code">ARC-01</span></span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#why">为什么做</a>
-        <a href="#research">用户研究</a>
-        <a href="#landscape">外部参照</a>
-        <a href="#concept">概念方案</a>
-        <a href="#next">进度</a>
-        <a class="nav-cta" href="prototype.html">交互原型 ↗</a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#seeing" data-nav="seeing"><i>01</i>看见</a>
+        <a href="#defining" data-nav="defining"><i>02</i>定义</a>
+        <a href="#design" data-nav="design"><i>03</i>造型</a>
+        <a href="#relay" data-nav="relay"><i>04</i>接力</a>
+        <a href="#prototype" data-nav="prototype"><i>05</i>原型</a>
+        <a href="#gallery" data-nav="gallery"><i>06</i>天穹之眼</a>
       </nav>
+      <a class="header-cta" href="flightdeck/index.html" target="_blank" rel="noopener">打开飞手平板 <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开导航菜单">
+        <span></span><span></span>
+      </button>
     </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="移动端导航">
+      <a href="#seeing"><i>01</i>看见问题</a>
+      <a href="#defining"><i>02</i>定义机会</a>
+      <a href="#design"><i>03</i>造型设计</a>
+      <a href="#relay"><i>04</i>接力与验证</a>
+      <a href="#prototype"><i>05</i>飞手平板</a>
+      <a href="#gallery"><i>06</i>天穹之眼</a>
+      <a class="mobile-cta" href="flightdeck/index.html" target="_blank" rel="noopener">打开可交互的飞手平板 ↗</a>
+    </nav>
   </header>
 
   <main id="main">
     <!-- ================= HERO ================= -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">设计思维 · 个人作业终极版 / B2.1 骑行与旅行跟拍</p>
-          <h1 id="hero-title">让镜头<br>只跟着<span>你选的那一个</span>。</h1>
-          <p class="hero-lead">RideFollow 是一台为骑行团队设计的掌上跟拍飞行相机：换电池像换胶卷一样快，镜头只跟着被指定的队友；丢了会提醒，交接要你点头。</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="prototype.html">进入可运行原型 <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#research">从用户研究看起 <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="hero-note"><span class="status-dot"></span>阶段稿 v1 · 调研数据待真实访谈校正</p>
-        </div>
-
-        <div class="hero-art" aria-hidden="true">
-          <svg class="hero-svg" viewBox="0 0 620 620" role="presentation">
-            <defs>
-              <linearGradient id="rf-body" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#26735a"/>
-                <stop offset="1" stop-color="#123f31"/>
-              </linearGradient>
-              <radialGradient id="rf-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#4ed2a1" stop-opacity=".34"/>
-                <stop offset="1" stop-color="#4ed2a1" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="rf-shadow" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#17251e" flood-opacity=".2"/>
-              </filter>
-            </defs>
-
-            <!-- warm backdrop block -->
-            <rect x="70" y="48" width="480" height="524" rx="92" fill="#ebe0c9"/>
-            <rect x="102" y="84" width="416" height="452" rx="66" fill="#f4eddd"/>
-            <circle cx="310" cy="306" r="238" fill="none" stroke="#1e5d48" stroke-opacity=".23" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"/>
-            <circle class="hero-pulse" cx="310" cy="306" r="178" fill="none" stroke="#1e5d48" stroke-opacity=".25" stroke-width="1.5"/>
-            <circle cx="310" cy="306" r="128" fill="url(#rf-glow)"/>
-
-            <!-- route trail -->
-            <path d="M92 462 C 184 412, 212 330, 282 278 S 402 162, 530 184" fill="none" stroke="#c96b3b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/>
-            <circle cx="92" cy="462" r="5" fill="#c96b3b"/>
-            <circle cx="530" cy="184" r="5" fill="#c96b3b"/>
-
-            <!-- top-view drone -->
-            <g transform="rotate(-8 310 306)" filter="url(#rf-shadow)">
-              <rect x="177" y="175" width="266" height="262" rx="62" fill="url(#rf-body)"/>
-              <rect x="190" y="188" width="240" height="236" rx="51" fill="none" stroke="#fffdf8" stroke-opacity=".18" stroke-width="1.5"/>
-
-              <!-- rotors -->
-              <g fill="none" stroke="#fffdf8" stroke-opacity=".62" stroke-width="2">
-                <circle cx="232" cy="230" r="38"/>
-                <circle cx="388" cy="230" r="38"/>
-                <circle cx="232" cy="382" r="38"/>
-                <circle cx="388" cy="382" r="38"/>
-              </g>
-              <g fill="#fffdf8" fill-opacity=".1">
-                <circle cx="232" cy="230" r="14"/>
-                <circle cx="388" cy="230" r="14"/>
-                <circle cx="232" cy="382" r="14"/>
-                <circle cx="388" cy="382" r="14"/>
-              </g>
-
-              <!-- center camera -->
-              <circle cx="310" cy="306" r="56" fill="#0a261e" stroke="#fffdf8" stroke-opacity=".28" stroke-width="1.5"/>
-              <circle cx="310" cy="306" r="35" fill="#184e3d" stroke="#5ecda4" stroke-width="2"/>
-              <circle cx="310" cy="306" r="17" fill="#061c15"/>
-              <circle cx="303" cy="299" r="4" fill="#b8f2da" fill-opacity=".8"/>
-
-              <!-- side battery hint -->
-              <rect x="433" y="280" width="22" height="52" rx="10" fill="#c96b3b"/>
-              <rect x="433" y="280" width="22" height="16" rx="8" fill="#e39263"/>
-
-              <!-- status leds -->
-              <circle cx="282" cy="414" r="6" fill="#42c896"/>
-              <circle cx="310" cy="414" r="6" fill="#e8b34a" fill-opacity=".62"/>
-              <circle cx="338" cy="414" r="6" fill="#dd6459" fill-opacity=".62"/>
-              <text x="310" y="436" text-anchor="middle" font-family="Consolas, monospace" font-size="9" letter-spacing="2.4" fill="#fffdf8" fill-opacity=".5">RF–01 · RIDEFOLLOW</text>
-            </g>
-
-            <!-- target tag -->
-            <g class="float-a">
-              <rect x="390" y="103" width="178" height="54" rx="27" fill="#fffdf8" stroke="#1e5d48" stroke-opacity=".45" stroke-width="1.5"/>
-              <circle cx="420" cy="130" r="7" fill="#2a9d79"/>
-              <circle cx="420" cy="130" r="12" fill="none" stroke="#2a9d79" stroke-opacity=".4"/>
-              <text x="440" y="127" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="700" fill="#1e5d48">TARGET · 小陆</text>
-              <text x="440" y="143" font-family="Consolas, monospace" font-size="9" letter-spacing="1" fill="#647168">LOCKED · 绿 · 跟随中</text>
-            </g>
-
-            <!-- other rider tag -->
-            <g class="float-b">
-              <rect x="34" y="406" width="158" height="52" rx="26" fill="#fffdf8" fill-opacity=".74" stroke="#17251e" stroke-opacity=".28" stroke-dasharray="4 5"/>
-              <circle cx="64" cy="432" r="8" fill="none" stroke="#647168" stroke-width="1.7"/>
-              <text x="82" y="429" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="700" fill="#3f5148">阿哲 · 同行</text>
-              <text x="82" y="444" font-family="Consolas, monospace" font-size="9" fill="#647168">不自动切换给他</text>
-            </g>
-
-            <!-- tiny caption -->
-            <text x="310" y="540" text-anchor="middle" font-family="Consolas, monospace" font-size="9" letter-spacing="2.4" fill="#647168">FOLLOW THE CHOSEN ONE / NOT THE CLOSEST ONE</text>
-          </svg>
-        </div>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-visual" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/img/hero-arc01-960.webp">
+          <img src="assets/img/hero-arc01.webp" width="2048" height="1152" alt="">
+        </picture>
       </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-overline reveal"><span class="pulse-dot"></span>RIDEFOLLOW RELAY<span class="slash">/</span>骑行接力跟拍系统</p>
+        <h1 id="hero-title" class="reveal" style="--delay:.08s">
+          <span class="hero-word">弧光</span>
+          <span class="hero-model"><span class="hero-rule" aria-hidden="true"></span><span class="hero-arc">ARC–01</span></span>
+          <span class="visually-hidden">骑行接力跟拍系统</span>
+        </h1>
+        <p class="hero-statement reveal" style="--delay:.16s">换机，不换镜头里的<span>你</span>。</p>
+        <p class="hero-lead reveal" style="--delay:.24s">为有保障车随行的公路骑行团队设计的四涵道航拍概念机。三架同型号飞机轮流担任主拍、备份与抓拍——主拍换电时，镜头交给已经对准同一位骑手的队友。</p>
+        <div class="hero-actions reveal" style="--delay:.32s">
+          <a class="btn btn-ink" href="#seeing"><span>阅读设计过程</span><i aria-hidden="true">↓</i></a>
+          <a class="btn btn-outline" href="#prototype"><span class="btn-play" aria-hidden="true">▶</span><span>体验飞手平板</span></a>
+        </div>
+        <p class="hero-meta reveal" style="--delay:.4s"><span>设计思维 · 个人课程设计</span><span class="meta-sep">/</span><span>张宇旋 · 工业设计 2401</span><span class="meta-sep">/</span><span>2026.12</span></p>
+      </div>
+      <div class="hero-footnote"><span class="mono">FIG. A01</span><span>破晓启航 · AI 生成概念视觉，非实拍</span></div>
+      <a class="hero-scroll" href="#chapters" aria-label="向下浏览章节导览"><span>SCROLL TO EXPLORE</span><i aria-hidden="true"></i></a>
+    </section>
 
-      <div class="wrap hero-stats" aria-label="项目概览">
-        <div><b>03</b><span>核心模块</span></div>
-        <div><b>09</b><span>旅程痛点</span></div>
-        <div><b>04</b><span>需求聚类 → 1 个收敛方向</span></div>
-        <div><b>3+1</b><span>机身状态灯语言</span></div>
+    <!-- ================= CHAPTER INDEX ================= -->
+    <section class="chapters" id="chapters" aria-label="章节导览">
+      <div class="container chapters-grid">
+        <a class="chapter-link reveal" href="#seeing"><span class="chapter-num">01</span><span class="chapter-body"><strong>看见</strong><small>两种担心，一趟骑行</small></span><span class="chapter-arrow" aria-hidden="true">↗</span></a>
+        <a class="chapter-link reveal" href="#defining" style="--delay:.06s"><span class="chapter-num">02</span><span class="chapter-body"><strong>定义</strong><small>三条岔路，一次收敛</small></span><span class="chapter-arrow" aria-hidden="true">↗</span></a>
+        <a class="chapter-link reveal" href="#design" style="--delay:.12s"><span class="chapter-num">03</span><span class="chapter-body"><strong>造型</strong><small>四副旋翼，一条轮廓</small></span><span class="chapter-arrow" aria-hidden="true">↗</span></a>
+        <a class="chapter-link reveal" href="#relay" style="--delay:.18s"><span class="chapter-num">04</span><span class="chapter-body"><strong>接力</strong><small>三机轮转，真实轨迹</small></span><span class="chapter-arrow" aria-hidden="true">↗</span></a>
+        <a class="chapter-link reveal" href="#prototype" style="--delay:.24s"><span class="chapter-num">05</span><span class="chapter-body"><strong>原型</strong><small>自动节律，飞手优先</small></span><span class="chapter-arrow" aria-hidden="true">↗</span></a>
+        <a class="chapter-link reveal" href="#gallery" style="--delay:.3s"><span class="chapter-num">06</span><span class="chapter-body"><strong>天穹之眼</strong><small>同一副机身，三十帧光</small></span><span class="chapter-arrow" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <!-- ================= WHY ================= -->
-    <section class="section why" id="why" aria-labelledby="why-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="section-num">01</span> / WHY THIS PROJECT</p>
-            <h2 class="section-title" id="why-title">记录的成本，<br>一半落在<em>别人</em>身上。</h2>
+    <!-- ================= 01 SEEING ================= -->
+    <section class="section seeing" id="seeing" aria-labelledby="seeing-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>01</span><span>SEEING</span><span class="eyebrow-zh">看见问题</span></p>
+          <div class="section-head-grid">
+            <h2 id="seeing-title">从小组的案例海里，<br>看见<span class="ink-accent">同一趟骑行</span>里的<br>两种担心。</h2>
+            <p class="section-lead">不是先有了一台会飞的相机，才去找理由。问题是从 <strong>案例卡、观点卡与极端用户</strong>里一点点浮现的：想留下骑行的人，和不想被一直拍的人，坐在同一支车队里。</p>
           </div>
-          <p class="section-side">从课程场景分类里选 <strong>B2.1 骑行与旅行跟拍</strong>，不是因为问题好找，而是因为一次短短的“想拍”，会同时牵扯到拍摄者和被拍的人。</p>
+        </header>
+
+        <div class="origin-grid">
+          <div class="origin-story reveal">
+            <p class="micro-label"><i></i>FROM GROUP WORK TO B2.1</p>
+            <h3>从小组的 22 张案例卡，<br>走向自己的 B2.1。</h3>
+            <p>小组用 <strong>KJ 法</strong>整理案例卡与观点卡。休闲场景导图包含 <strong>3 组场景、22 张案例卡、7 个观点卡</strong>。我从业余摄影场景出发，对照自己的卡片，选择了 <strong>B2.1「骑行与旅行跟拍」</strong>。</p>
+            <div class="origin-stats" aria-label="小组研究素材规模">
+              <div><b>03</b><span>组休闲场景</span></div>
+              <div><b>22</b><span>张案例卡</span></div>
+              <div><b>07</b><span>个观点卡</span></div>
+            </div>
+            <p class="origin-tail">在小组列出的 <strong>18 类极端用户</strong>里，两种顾虑相遇了：长途骑手担心电量，怕被拍的同伴在意镜头何时开着。</p>
+          </div>
+
+          <div class="source-notes reveal" style="--delay:.12s" aria-label="三张原始卡片摘录">
+            <article class="note-card" style="--tilt:-1.4deg">
+              <header><span class="note-code">WJY–018</span><span class="note-tag">骑行跟拍</span></header>
+              <p>为了记录骑行反而要停下来，<strong>谁能接手操作？</strong></p>
+              <footer>原始卡片 → 从观察中提取的设计问题</footer>
+            </article>
+            <article class="note-card" style="--tilt:1.1deg">
+              <header><span class="note-code">CZX–088</span><span class="note-tag">全景相机</span></header>
+              <p>拍完再选方向，<strong>哪些判断可以推迟到停车后？</strong></p>
+              <footer>原始卡片 → 从观察中提取的设计问题</footer>
+            </article>
+            <article class="note-card note-card-accent" style="--tilt:-.6deg">
+              <header><span class="note-code">观点 ZYX–012</span><span class="note-tag">分享</span></header>
+              <p>成员能拒绝出镜，<strong>拍摄当下能否也表达意愿？</strong></p>
+              <footer>原始观点 → 在场者的边界同样值得设计</footer>
+            </article>
+            <div class="notes-pin" aria-hidden="true"></div>
+          </div>
         </div>
 
-        <div class="why-grid">
-          <blockquote class="pull-quote">
-            “停下来拍两张，就跟不上他们了。”
-            <cite>陆一鸣（小陆）· 主画像 / 骑行 3 年 · 周末 40–80 km</cite>
-          </blockquote>
-          <div class="why-copy">
-            <p><strong>小陆想留下一段骑过的证据。</strong> 手机挂在车把上导航，停靠点拍两张，运动相机挂着，偶尔借朋友的无人机飞一段。他不是博主，也不剪片子——拍是为了留个证据，不是为了作品。</p>
-            <p><strong>但每一次“多拍一点”，同伴都要多等一会儿。</strong> 停车再拍就掉队，好景只能放弃；边骑边看屏，视线离开路面；被拍的人不知道自己什么时候在录，想叫停时遥控器又不在自己手上。</p>
-            <p>旅程图的情绪最低点不在“拍得清不清楚”，而在<strong>途中突发的“人多 / 起风”</strong>：设备在飞，别人不知道；想叫停的人，手上没有遥控器。</p>
-          </div>
+        <!-- personas -->
+        <div class="personas-head reveal">
+          <p class="micro-label"><i></i>PERSONAS &amp; EMPATHY</p>
+          <h3>两种角色，共享同一条路。</h3>
+          <p>B2.1 主、副画像与同理心图节选。人物为课程情境设定，头像为 AI 辅助绘制的情境插图。</p>
         </div>
-
-        <div class="insight-row">
-          <article class="insight-card">
-            <span class="k">小陆 / 拍摄者</span>
-            <h3>想拍，又怕拖慢队伍</h3>
-            <p>停车再拍就掉队；一块电池撑不完一整个上午；收完还得确认素材够不够。</p>
+        <div class="persona-grid">
+          <article class="persona reveal">
+            <figure class="persona-portrait">
+              <img src="assets/img/lu.jpg" width="540" height="540" loading="lazy" alt="陆一鸣的情境画像：戴头盔、穿骑行服的拍摄组织者">
+              <figcaption><span>P.01</span>拍摄组织者</figcaption>
+            </figure>
+            <div class="persona-copy">
+              <div class="persona-name"><h4>陆一鸣</h4><span>想把队伍拍下来的人</span></div>
+              <dl>
+                <div><dt>行为</dt><dd>只在停靠点看预览，想留下领骑和换位的过程。</dd></div>
+                <div><dt>顾虑</dt><dd>担心停车摆拍会掉队，也怕同伴为补镜头多骑一遍。</dd></div>
+              </dl>
+              <p class="persona-quote">“想留下的，是大家一起骑的那一段。”</p>
+            </div>
           </article>
-          <article class="insight-card">
-            <span class="k">阿哲 / 同行者</span>
-            <h3>不想扫兴，也不好意思当场叫停</h3>
-            <p>被镜头跟着不自在，却笑着说“别拍别拍”后没再提；希望事先知道什么时候在拍、发出去前能点个头。</p>
+          <article class="persona persona-alt reveal" style="--delay:.1s">
+            <figure class="persona-portrait">
+              <img src="assets/img/zhe.jpg" width="540" height="540" loading="lazy" alt="阿哲的情境画像：短发、穿深色T恤的同行者">
+              <figcaption><span>P.02</span>同行者</figcaption>
+            </figure>
+            <div class="persona-copy">
+              <div class="persona-name"><h4>阿哲</h4><span>偶尔愿意入镜的人</span></div>
+              <dl>
+                <div><dt>行为</dt><dd>不想一直入镜，又不愿当着全队的面打断拍摄。</dd></div>
+                <div><dt>顾虑</dt><dd>遥控器不在手里，开口前想先知道镜头是否正在录。</dd></div>
+              </dl>
+              <p class="persona-quote">“先让我知道在不在录，再决定要不要说停。”</p>
+            </div>
           </article>
-          <article class="insight-card highlight">
-            <span class="k">旅程图最低点 · 情绪 −2</span>
-            <h3>途中突发：人多 / 起风</h3>
-            <p>“设备在飞，别人不知道；想叫停的人，手上没有遥控器。”这一格决定我们把需求收敛到“在场与叫停”。</p>
-          </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= RESEARCH GALLERY ================= -->
-    <section class="section research" id="research" aria-labelledby="research-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="section-num">02</span> / USER RESEARCH</p>
-            <h2 class="section-title" id="research-title">四张图，<br>把问题<em>看清楚</em>。</h2>
+        <!-- journey -->
+        <div class="journey reveal" id="journey">
+          <div class="journey-head">
+            <div>
+              <p class="micro-label"><i></i>USER JOURNEY · 七段旅程</p>
+              <h3>情绪在哪里掉下去，<br>设计就从哪里进去。</h3>
+            </div>
+            <p>点击下方任意阶段，查看骑手当下的动作、接触点、阻碍与关联需求。曲线为课程情境推演，只表示相对起伏，<strong>不是问卷评分</strong>。</p>
           </div>
-          <p class="section-side">用户画像 → 同理心图 → 用户旅程图 → 问题—需求映射。全部围绕同一个子场景和同一个 persona 展开：<strong>现在时</strong>的 B2.1 骑行与旅行跟拍。<br><span class="small-note">草稿 v1 · 基于用户看板、场景观察与极端用户分析，待真实访谈校正</span></p>
-        </div>
 
-        <div class="gallery" id="gallery">
-          <button class="shot" type="button" data-full="img/research-portrait.png" data-caption="01 用户画像：主画像陆一鸣（小陆）＋ 副画像阿哲">
-            <span class="shot-img"><img src="img/research-portrait.png" alt="B2.1 骑行与旅行跟拍用户画像：主画像陆一鸣与副画像阿哲" loading="lazy"></span>
-            <span class="shot-cap"><span class="shot-index">01</span><span><b>用户画像</b><small>陆一鸣（小陆）+ 副画像阿哲</small></span></span>
-          </button>
-          <button class="shot" type="button" data-full="img/research-empathy.png" data-caption="02 同理心图：六区标准版（想法感觉 / 听到的 / 看到的 / 说或做的 / 痛点 / 获得）">
-            <span class="shot-img"><img src="img/research-empathy.png" alt="B2.1 骑行与旅行跟拍同理心图，六区标准版" loading="lazy"></span>
-            <span class="shot-cap"><span class="shot-index">02</span><span><b>同理心图</b><small>记录的成本有一半落在别人身上</small></span></span>
-          </button>
-          <button class="shot" type="button" data-full="img/research-journey.png" data-caption="03 用户旅程图：现在时五带（阶段 / 用户行为 / 触点 / 情绪 / 痛点）">
-            <span class="shot-img"><img src="img/research-journey.png" alt="B2.1 骑行与旅行跟拍用户旅程图，情绪曲线最低点 −2 在途中突发" loading="lazy"></span>
-            <span class="shot-cap"><span class="shot-index">03</span><span><b>用户旅程图</b><small>现在时五带 · 情绪最低 −2 在途中突发</small></span></span>
-          </button>
-          <button class="shot" type="button" data-full="img/research-mapping.png" data-caption="04 问题—需求映射：左否定式问题、右肯定式需求，合并为四组并给出收敛判断">
-            <span class="shot-img"><img src="img/research-mapping.png" alt="B2.1 骑行与旅行跟拍问题—需求映射图，四组问题与需求及收敛判断" loading="lazy"></span>
-            <span class="shot-cap"><span class="shot-index">04</span><span><b>问题—需求映射</b><small>四组聚类 → 收敛到「在场与叫停」</small></span></span>
-          </button>
-        </div>
-
-        <div class="hmw-banner">
-          <span class="hmw-badge">HMW</span>
-          <p>自动跟拍时，怎样让同行者知道设备在飞，<em>也能随时叫停</em>？</p>
-        </div>
-        <p class="source-line"><b>调研口径：</b>用户看板 + 场景观察 + 极端用户分析，草稿 v1（2026-11-26）；真实深访 1–2 人、问卷约 10 份待补，画像中的比例数字为占位，需回填校正。</p>
-      </div>
-    </section>
-
-    <!-- ================= FOCUS ================= -->
-    <section class="section" aria-labelledby="focus-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="section-num">03</span> / FROM NEEDS TO ONE FOCUS</p>
-            <h2 class="section-title" id="focus-title">从一堆需求里，<br>只拿<em>最扎</em>的那一组。</h2>
-          </div>
-          <p class="section-side">问题—需求映射合并成 4 组；「在场与叫停」是唯一一组同行者正面感到不便、市面上又还没做扎实的方向，也是情绪跌到最低的那一格。</p>
-        </div>
-        <div class="focus-grid">
-          <div class="focus-left">
-            <h3>四组问题 → 需求聚类</h3>
-            <p>左侧是否定式具体问题，右侧是肯定式需求；下面是收敛后的四组。</p>
-            <ul class="needs-list">
-              <li class="need-row"><span class="n">01</span><span class="t">不打断骑行</span><span class="bar">2 → 2</span></li>
-              <li class="need-row primary"><span class="n">02</span><span class="t">在场与叫停</span><span class="bar">最扎 · 收敛方向</span></li>
-              <li class="need-row"><span class="n">03</span><span class="t">电量与节奏</span><span class="bar">2 → 2</span></li>
-              <li class="need-row"><span class="n">04</span><span class="t">素材可用</span><span class="bar">2 → 1</span></li>
-            </ul>
-          </div>
-          <div class="focus-right">
-            <span class="focus-tag">The focused need</span>
-            <h3>让在场的人看得见状态，让想叫停的人真的叫得停。</h3>
-            <p>被拍的人一眼看得见设备状态与是否在录；任何人都能随时叫停，不必拿到遥控器。下一轮发散（MASH-UP）从这一组出发。</p>
+          <div class="journey-panel">
+            <div class="journey-scroll" tabindex="0" aria-label="七段旅程情绪曲线，可横向滚动">
+              <svg class="journey-svg" viewBox="0 0 1200 320" role="img" aria-labelledby="journeySvgTitle journeySvgDesc">
+                <title id="journeySvgTitle">骑行与旅行跟拍的七段旅程情绪走势</title>
+                <desc id="journeySvgDesc">情绪从出发前平稳上升，到前半程达到高点；想拍的一刻回落，在途中突发处降至最低，随后收机返程与当晚整理逐渐回升。</desc>
+                <defs>
+                  <linearGradient id="journeyStroke" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#1c2a35"/><stop offset=".58" stop-color="#1c2a35"/>
+                    <stop offset=".64" stop-color="#e76f45"/><stop offset="1" stop-color="#1c2a35"/>
+                  </linearGradient>
+                  <linearGradient id="journeyArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1c2a35" stop-opacity=".09"/><stop offset="1" stop-color="#1c2a35" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <line x1="58" y1="150" x2="1160" y2="150" class="j-baseline"/>
+                <text x="30" y="66" class="j-axis">+</text><text x="30" y="270" class="j-axis">−</text>
+                <path class="j-area" d="M80 128 C130 126 190 104 250 104 S360 84 420 84 S520 104 590 126 S680 220 760 238 S870 196 930 178 S1030 130 1120 112 L1120 275 L80 275 Z"/>
+                <path class="j-path-shadow" d="M80 128 C130 126 190 104 250 104 S360 84 420 84 S520 104 590 126 S680 220 760 238 S870 196 930 178 S1030 130 1120 112"/>
+                <path class="j-path" d="M80 128 C130 126 190 104 250 104 S360 84 420 84 S520 104 590 126 S680 220 760 238 S870 196 930 178 S1030 130 1120 112"/>
+                <g class="j-guides" aria-hidden="true">
+                  <line x1="80" y1="128" x2="80" y2="285"/><line x1="250" y1="104" x2="250" y2="285"/><line x1="420" y1="84" x2="420" y2="285"/>
+                  <line x1="590" y1="126" x2="590" y2="285"/><line x1="760" y1="238" x2="760" y2="285"/><line x1="930" y1="178" x2="930" y2="285"/><line x1="1120" y1="112" x2="1120" y2="285"/>
+                </g>
+                <g class="j-node" data-node="0" transform="translate(80 128)"><circle r="17" class="j-halo"/><circle r="7.5" class="j-dot"/><text y="5" class="j-step">01</text></g>
+                <g class="j-node" data-node="1" transform="translate(250 104)"><circle r="17" class="j-halo"/><circle r="7.5" class="j-dot"/><text y="5" class="j-step">02</text></g>
+                <g class="j-node" data-node="2" transform="translate(420 84)"><circle r="17" class="j-halo"/><circle r="7.5" class="j-dot"/><text y="5" class="j-step">03</text></g>
+                <g class="j-node" data-node="3" transform="translate(590 126)"><circle r="17" class="j-halo"/><circle r="7.5" class="j-dot"/><text y="5" class="j-step">04</text></g>
+                <g class="j-node is-low" data-node="4" transform="translate(760 238)"><circle r="22" class="j-halo"/><circle r="9" class="j-dot"/><text y="5" class="j-step">05</text><g class="j-flag" transform="translate(-38 -52)"><rect width="76" height="25" rx="12.5"/><text x="38" y="17" text-anchor="middle">情绪低点</text></g></g>
+                <g class="j-node" data-node="5" transform="translate(930 178)"><circle r="17" class="j-halo"/><circle r="7.5" class="j-dot"/><text y="5" class="j-step">06</text></g>
+                <g class="j-node" data-node="6" transform="translate(1120 112)"><circle r="17" class="j-halo"/><circle r="7.5" class="j-dot"/><text y="5" class="j-step">07</text></g>
+              </svg>
+            </div>
+            <div class="journey-tabs" id="journeyTabs" role="tablist" aria-label="选择旅程阶段">
+              <button type="button" role="tab" aria-selected="false" data-journey="0"><span>01</span>出发前</button>
+              <button type="button" role="tab" aria-selected="false" data-journey="1" tabindex="-1"><span>02</span>集合出发</button>
+              <button type="button" role="tab" aria-selected="false" data-journey="2" tabindex="-1"><span>03</span>前半程</button>
+              <button type="button" role="tab" aria-selected="false" data-journey="3" tabindex="-1"><span>04</span>想拍的一刻</button>
+              <button type="button" role="tab" id="journeyTab4" aria-selected="true" data-journey="4" class="is-active"><span>05</span>途中突发</button>
+              <button type="button" role="tab" aria-selected="false" data-journey="5" tabindex="-1"><span>06</span>收机返程</button>
+              <button type="button" role="tab" aria-selected="false" data-journey="6" tabindex="-1"><span>07</span>当晚整理</button>
+            </div>
+            <div class="journey-detail" id="journeyDetail" role="tabpanel" aria-labelledby="journeyTab4" aria-live="polite">
+              <div class="journey-detail-title">
+                <span class="journey-big" id="journeyIndex">05</span>
+                <div><span class="journey-kicker">途中突发</span><h4 id="journeyTitle">不知是否在录，也不敢确认能不能停。</h4></div>
+              </div>
+              <dl class="journey-fields">
+                <div><dt>当下动作</dt><dd id="journeyAction">人多降高度，起风收机</dd></div>
+                <div><dt>接触点</dt><dd id="journeyTouch">遥控器、返航键</dd></div>
+                <div><dt>主要阻碍</dt><dd id="journeyBarrier">同伴不确定镜头是否正在工作</dd></div>
+                <div><dt>关联需求</dt><dd id="journeyNeed">看清状态，能叫停</dd></div>
+              </dl>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= LANDSCAPE ================= -->
-    <section class="section landscape" id="landscape" aria-labelledby="landscape-title">
-      <div class="wrap">
-        <div class="section-head">
+    <!-- ================= 02 DEFINING ================= -->
+    <section class="section defining" id="defining" aria-labelledby="defining-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>02</span><span>DEFINING</span><span class="eyebrow-zh">定义机会</span></p>
+          <div class="section-head-grid">
+            <h2 id="defining-title">先发散三条岔路，<br>再把力气<span class="ink-accent">收进一处</span>。</h2>
+            <p class="section-lead">把已有需求与摄影、剪辑、社交、游戏等对象做半随机组合，只问一句：有没有没想过的角度？三条探索都留了下来，只有一条长成最终的系统主线。</p>
+          </div>
+        </header>
+
+        <div class="mashup-grid">
+          <article class="mash-card reveal">
+            <figure class="mash-figure"><img src="assets/img/mash.jpg" width="476" height="179" loading="lazy" alt="需求与摄影技巧的 MASH-UP 草稿摘录：借剪辑软件时间线与多机位同步"></figure>
+            <div class="mash-body">
+              <p class="mash-index"><span>01</span>需求 × 摄影技巧</p>
+              <h3>把麻烦留给空闲时间。</h3>
+              <p>借剪辑软件的时间线、多机位同步与 AI 粗剪：回看按换位打点，换电重拍视作另一机位，当晚自动挑片。</p>
+              <span class="mash-status">保留 · 回放与粗剪构想</span>
+            </div>
+          </article>
+          <article class="mash-card reveal" style="--delay:.08s">
+            <figure class="mash-figure"><img src="assets/img/chat.jpg" width="1407" height="605" loading="lazy" alt="聊天记录与拍摄画面的 MASH-UP 灰度概念草稿：群聊叠在骑行画面一侧"></figure>
+            <div class="mash-body">
+              <p class="mash-index"><span>02</span>聊天记录 × 拍摄画面</p>
+              <h3>让同行者在画里交流。</h3>
+              <p>把群聊叠进航拍画面左侧，右侧留给骑手。普通消息半透明，弯道、补给或冲刺等关键消息才亮起；停靠点语音转文字。</p>
+              <span class="mash-status">保留 · 同伴沟通探索</span>
+            </div>
+          </article>
+          <article class="mash-card mash-card-featured reveal" style="--delay:.16s">
+            <figure class="mash-figure"><img src="assets/img/nest.jpg" width="1370" height="547" loading="lazy" alt="蜂巢与无人机群的 MASH-UP 灰度概念草稿：随队保障车作为移动巢，无人机回巢换电再出巢"></figure>
+            <div class="mash-body">
+              <p class="mash-index"><span>03</span>蜂巢 × 无人机群</p>
+              <h3>随队换电，三机轮转接力。</h3>
+              <p>随队车当蜂巢：带起降平台、电池仓与充电位。无人机回巢换上满电电池、再出巢；一台常驻，一至两台轮换，电量不足就由替补起飞接位。</p>
+              <span class="mash-status mash-status-live"><i></i>收敛 · 最终系统主线</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="mapping-head reveal">
           <div>
-            <p class="eyebrow"><span class="section-num">04</span> / EXTERNAL LANDSCAPE</p>
-            <h2 class="section-title" id="landscape-title">无人机拍得到，<br>但还没人把它做成<em>“骑行队友”</em>。</h2>
+            <p class="micro-label"><i></i>NEED MAPPING</p>
+            <h3>从“问题清单”到“设计回应”。</h3>
           </div>
-          <p class="section-side">桌面调研 · 2026-12-15<br>覆盖 DJI、HOVERAir、Autel、FIMI、Potentic、Holy Stone、Ruko、SJRC 等品牌；<strong>官方规格 + 独立评测</strong>交叉核对，未做实机飞行。</p>
-        </div>
-
-        <div class="stat-grid">
-          <article class="stat-card">
-            <b>12<small> m/s</small></b>
-            <h3>骑行跟随，已经不是空白</h3>
-            <p>DJI Neo 2 官方最大跟随速度 12 m/s（约 43.2 km/h）；HOVERAir X1 PRO/PROMAX 自动跟随最高 42 km/h；Mini 5 Pro 官方跟随模式最高 15 m/s。</p>
-          </article>
-          <article class="stat-card">
-            <b>≤8<small> m/s</small></b>
-            <h3>跟随速度 ≠ 避障速度</h3>
-            <p>Neo 2 前/后/侧有效避障速度仅 ≤8 m/s，低于 12 m/s 跟随上限；HOVERAir X1 系列后向主动刹停只到 1.5 / 3 m/s，且限定部分智能模式。</p>
-          </article>
-          <article class="stat-card">
-            <b>19<small> 分钟</small></b>
-            <h3>标称续航，不是跟拍时长</h3>
-            <p>Neo 2 最长 19 分钟是受控实验值（带桨保约 17 分钟）；独立评测的骑行跟拍时间更短。Mini 5 Pro 标称 36 分钟，4K/60 录像的“有效飞行时间”是 21 分钟。</p>
-          </article>
-          <article class="stat-card">
-            <b>?</b>
-            <h3>“只跟原人”，没有公开错误率</h3>
-            <p>官方 FAQ 承认高度相似目标可能导致跟错或切换；同款骑行服、并排交叉场景没有公开受控数据。这是必须测试的风险，而不是一句“认人很准”。</p>
-          </article>
-        </div>
-
-        <div class="conclusion">
-          <h3>机会不在“能跟人飞”四个字，<br>而在骑行全过程的<em>可信与连续</em>。</h3>
-          <p>当目标被遮挡、相似队服擦肩、低电需要换电、同行者想叫停时：设备怎样让人看懂，让人接管，让拍摄接得回来？——这是 RideFollow 要回答的题。</p>
-        </div>
-        <p class="source-line">来源：DJI / HOVERAir 官方产品页、规格页与 FAQ；DC Rainmaker、The Verge、DroneXL、Galaxus、Ynetnews 等独立评测；调研全文见 assets/7.需求分析/跟拍产品调研与需求分析/07-无人机拍摄产品调研.md。</p>
-      </div>
-    </section>
-
-    <!-- ================= CONCEPT ================= -->
-    <section class="section" id="concept" aria-labelledby="concept-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="section-num">05</span> / THE CONCEPT</p>
-            <h2 class="section-title" id="concept-title">RideFollow：<br>一台把跟拍做成<em>队友关系</em>的飞行相机。</h2>
+          <div class="vote-card">
+            <div class="vote-title"><span>场景筛选 · 18 张场景卡得票靠前</span><small>课程评选，非用户比例</small></div>
+            <div class="vote-row"><span class="vote-label"><b>B3</b> 赛后复盘</span><i class="vote-bar"><em style="--v:100%"></em></i><strong>5 票</strong></div>
+            <div class="vote-row"><span class="vote-label"><b>C2c</b> 重启接拍</span><i class="vote-bar"><em style="--v:80%"></em></i><strong>4 票</strong></div>
+            <div class="vote-row"><span class="vote-label"><b>C4b</b> 当晚挑片</span><i class="vote-bar"><em style="--v:60%"></em></i><strong>3 票</strong></div>
+            <p class="vote-note">骑行组里「重启接拍」得票最高。它同时牵涉换电和跟对人，适合用一次交接来检验。</p>
           </div>
-          <p class="section-side">首版只做<strong>骑行团队</strong>：路线、集合、弯道、补给点都有明确的节奏，最容易验证。<br>不做飞行中换电、不自动把镜头交给别人、不把暂停录像当成降落。</p>
         </div>
 
-        <div class="module-grid">
-          <article class="module-card">
-            <div class="module-top"><span class="module-num">01</span><span class="module-chip">Quick Swap</span></div>
-            <h3>快换电池：换电像换胶卷，<em>15 秒</em>接回原镜头。</h3>
-            <p>侧滑电池仓横向抽出，不拆桨保、不碰云台；戴骑行手套也能单手完成。卡扣到位才亮绿灯并响一声，没装稳直接拒绝起飞。</p>
-            <ul>
-              <li>电池盒分两区：满电朝上、待充朝下</li>
-              <li>上电自动恢复上次构图、高度与跟拍对象</li>
-              <li>只在停桨后换电，不做飞行中热插拔</li>
-            </ul>
+        <div class="mapping-list reveal">
+          <div class="mapping-columns" aria-hidden="true"><span>需求分组</span><span>场景中的问题 → 用户期待</span><span>对应的设计回应</span></div>
+          <article class="mapping-row">
+            <div class="map-title"><span>01</span><h3>不打断骑行</h3></div>
+            <p>临时举机，视线离开路面。<strong>骑行时只想专注控车。</strong></p>
+            <div class="map-answer"><i aria-hidden="true">→</i><span>出发前选定对象，由飞手监看。</span></div>
           </article>
-          <article class="module-card">
-            <div class="module-top"><span class="module-num">02</span><span class="module-chip">Target Lock</span></div>
-            <h3>人物锁定：镜头只认你选的人，<em>不跟最像的人</em>。</h3>
-            <p>开拍前在预览里指定队友，或让队员佩戴彩色挂扣（非生物标识）辅助区分。相似队服并排经过，不自动切到看起来更像的人。</p>
-            <ul>
-              <li>短时遮挡：黄灯 + 轻响，等待找回</li>
-              <li>超过 3 秒找不到：红灯、停止跟随、原地悬停</li>
-              <li>交接要负责人点一下车把钮，并显示“已切换给谁”</li>
-            </ul>
+          <article class="mapping-row">
+            <div class="map-title"><span>02</span><h3>在场与叫停</h3></div>
+            <p>没拿遥控器，不知道是否在录。<strong>能提出暂停并得到答复。</strong></p>
+            <div class="map-answer"><i aria-hidden="true">→</i><span>挂扣发出请求，负责人确认后停录。</span></div>
           </article>
-          <article class="module-card">
-            <div class="module-top"><span class="module-num">03</span><span class="module-chip">Visible State</span></div>
-            <h3>看得懂的状态：录像、跟随、飞行<em>分开说</em>。</h3>
-            <p>机身用状态灯说话：绿＝跟随中，黄＝短时丢失，红＝需要复核，白＝仅飞行/已停录。暂停录像 ≠ 降落，再按恢复。</p>
-            <ul>
-              <li>三色主状态 + 白色停录态</li>
-              <li>同行者轻按挂扣发暂停请求，设备亮橙色呼吸灯</li>
-              <li>负责人决定是否响应，请求不等于飞控权限</li>
-            </ul>
+          <article class="mapping-row mapping-row-core">
+            <div class="map-title"><span>03</span><h3>电量与节奏</h3></div>
+            <p>换电后再找人，可能错过换位。<strong>换机后，继续拍原队员。</strong></p>
+            <div class="map-answer"><i aria-hidden="true">→</i><span>新机先跟拍，原机随后回车换电。</span></div>
+          </article>
+          <article class="mapping-row">
+            <div class="map-title"><span>04</span><h3>素材可用</h3></div>
+            <p>当晚很难找到换位的几秒。<strong>按事件回看关键片段。</strong></p>
+            <div class="map-answer"><i aria-hidden="true">→</i><span>探索按换位打点，留作回放设计。</span></div>
           </article>
         </div>
 
-        <div class="flow-block">
-          <div class="flow-title">
-            <h3>一次换电的完整动作</h3>
-            <span>验证目标：从最后一帧有效画面到下一帧有效画面，漏拍时长 ≤ 90 秒（待实测；15 秒为设计目标）</span>
-          </div>
-          <ol class="flow-steps">
-            <li>低电提示<small>（提前 2 分钟）</small></li>
-            <li class="key">停拍 · 保存</li>
-            <li>落地 · 停桨</li>
-            <li>断电</li>
-            <li>侧滑换电<small>（戴手套可单手）</small></li>
-            <li class="key">锁止反馈<small>（绿灯 + 声）</small></li>
-            <li>开机自检 · 恢复构图</li>
-            <li class="key">复核目标 · 重新开拍</li>
-          </ol>
-        </div>
-
-        <figure class="board-figure">
-          <button class="shot" type="button" data-full="img/concept-board.png" data-caption="RideFollow 概念图 v1：设备形态、状态与流程、三模块（2026-12-08）" style="padding:0;border:0;background:transparent;width:100%;border-radius:14px;">
-            <img src="img/concept-board.png" alt="RideFollow 骑行跟拍机概念图：俯视与侧视形态、三色状态灯、换电流程、三模块" loading="lazy">
-          </button>
-          <figcaption><span>RideFollow 概念图 v1 · 2026-12-08 · 概念示意，非工程图</span><span>来源：assets/8.概念方案设计</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ================= PROTOTYPE PROMO ================= -->
-    <section class="section proto-promo" aria-labelledby="proto-title">
-      <div class="wrap">
-        <div class="proto-band">
-          <div>
-            <p class="eyebrow"><span class="section-num">06</span> / RUNNABLE PROTOTYPE</p>
-            <h2 id="proto-title">不只是看，<br>直接上手试一次。</h2>
-            <p>浏览器里就能操作的 RideFollow 交互原型：指定目标、让相似队服擦肩、遮挡 1.2 秒或超过 3 秒、请同行者发出暂停请求，再走一遍完整的换电流程。</p>
-            <ul class="proto-tags">
-              <li>开拍前指定目标</li>
-              <li>黄灯短时丢失</li>
-              <li>红灯人工复核</li>
-              <li>同行者请求暂停</li>
-              <li>换电 & 重新开拍</li>
-            </ul>
-            <a class="btn btn-orange" href="prototype.html">打开可运行原型 <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="proto-mock" aria-hidden="true">
-            <div class="proto-mock-row green"><i></i><b>绿 · 跟随中</b><span>LOCKED · REC</span></div>
-            <div class="proto-mock-row yellow"><i></i><b>黄 · 短时丢失</b><span>WAIT · 找回中</span></div>
-            <div class="proto-mock-row red"><i></i><b>红 · 需要复核</b><span>HOVER · 等接管</span></div>
-            <div class="proto-mock-row white"><i></i><b>白 · 已停录</b><span>STILL FOLLOWING</span></div>
-          </div>
+        <div class="thesis reveal">
+          <span class="thesis-mark" aria-hidden="true">“</span>
+          <p>即使电池拆装很快，关机、重启、重新找人<br>仍会打断记录。<br>把<span>下一架的准备时间</span>放到原机离开之前，<br>才有机会留住这段画面。</p>
+          <footer><span>DESIGN BRIEF</span>弧光面向有保障车随行的公路骑行团队：飞手指定要拍的队员，三架同型号飞机在接力中轮流担任主拍、备份与抓拍。</footer>
         </div>
       </div>
     </section>
 
-    <!-- ================= NEXT / HONEST STATUS ================= -->
-    <section class="section" id="next" aria-labelledby="next-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="section-num">07</span> / HONEST STATUS</p>
-            <h2 class="section-title" id="next-title">做到哪了，<br>还<em>缺什么</em>。</h2>
+    <!-- ================= 03 DESIGN ================= -->
+    <section class="section design" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>03</span><span>INDUSTRIAL DESIGN</span><span class="eyebrow-zh">造型设计</span></p>
+          <div class="section-head-grid">
+            <h2 id="design-title">把四副旋翼，<br>收进<span class="ink-accent">一条轮廓</span>。</h2>
+            <p class="section-lead">弧光 ARC-01 取消外伸机臂，把四条涵道嵌进同一片流线翼面，机首镜组藏在上下壳唇之间。瓷白外壳与石墨色内腔压住整体，少量橙与冰蓝只留给镜圈、标记和灯带。</p>
           </div>
-          <p class="section-side">这是一个还在生长的个人作业。<strong>有依据的才写，未验证的就标出来</strong>——这比把所有话说满更重要。</p>
+        </header>
+
+        <div class="design-intro">
+          <figure class="product-plate reveal">
+            <div class="plate-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="assets/img/plate.webp" width="2400" height="1543" alt="弧光 ARC-01 整机效果图：瓷白流线机身、四个内收涵道、石墨色内腔、橙色镜圈与冰蓝灯带，斜俯视角">
+            <figcaption><span class="mono">FIG. 01</span>弧光 ARC-01 整机效果图 / 外观模型 · Arachne 真实建模材质视口同源渲染</figcaption>
+          </figure>
+          <div class="design-copy">
+            <p class="micro-label reveal"><i></i>ONE CONTINUOUS SILHOUETTE</p>
+            <h3 class="reveal">同一型号，<br>在接力中轮流担任三重角色。</h3>
+            <p class="reveal">把镜头从“哪台飞机在飞”移开，先问“画面从哪里来”。当三架同型机共用一套轮廓、一套电池、一个移动巢，保障车就成了一座会跑的摄影组。</p>
+            <ol class="principles">
+              <li class="reveal"><span>01</span><div><h4>一体翼面</h4><p>四个涵道与机身共面，中央脊线收腰，前后折面交叠。</p></div></li>
+              <li class="reveal" style="--delay:.06s"><span>02</span><div><h4>内收涵道</h4><p>弯掠桨叶沉入深色环框，从侧面看不到机臂与桨尖。</p></div></li>
+              <li class="reveal" style="--delay:.12s"><span>03</span><div><h4>镜窗嵌入</h4><p>黑色腰线包住镜头与双小窗，橙环标出拍摄方向。</p></div></li>
+            </ol>
+            <div class="material-chips reveal" aria-label="外观材质与色彩">
+              <span><i style="--c:#f1eee6"></i>瓷白 Porcelain</span><span><i style="--c:#1b242c"></i>石墨 BlackGlass</span><span><i style="--c:#f07b4f"></i>信号橙 Signal</span><span><i style="--c:#62d8e8"></i>冰蓝 Ice</span>
+            </div>
+          </div>
         </div>
-        <div class="next-grid">
-          <div class="next-col">
-            <h3><span class="status-dot green"></span>已经有的</h3>
-            <ul class="check-list">
-              <li><b>B2.1 用户研究草稿 v1</b>：用户画像（小陆 + 阿哲）、同理心图、用户旅程图、问题—需求映射四张图。</li>
-              <li><b>无人机产品桌面调研</b>：DJI、HOVERAir、其他品牌与独立评测、法规边界都整理进调研报告。</li>
-              <li><b>RideFollow 概念方案 + MASH-UP 过程</b>：三模块、一次换电流程、概念图与 MASH-UP 探索稿。</li>
-              <li><b>浏览器可运行交互原型</b>：状态机、相似队服测试、遮挡超时、同行者请求暂停、换电流程。</li>
-            </ul>
+
+        <div class="layer-viewer reveal" id="layerViewer">
+          <div class="layer-side">
+            <p class="micro-label"><i></i>FORM STUDY / 外观分层</p>
+            <h3>一层一层，看清整体。</h3>
+            <p class="layer-intro">三张图层取自同一外观模型，只表示造型组成，<strong>不代表内部机械、装配或可制造结构</strong>。点击切换。</p>
+            <div class="layer-tabs" role="tablist" aria-label="外观分层" aria-orientation="vertical">
+              <button type="button" class="layer-tab is-active" id="layerTabShell" role="tab" aria-controls="layerPanel" aria-selected="true" data-layer="shell">
+                <span class="layer-num">01</span><span class="layer-name"><strong>一体上壳</strong><small>SHELL · 瓷白折面与中央脊线</small></span><i aria-hidden="true">↗</i>
+              </button>
+              <button type="button" class="layer-tab" id="layerTabRotors" role="tab" aria-controls="layerPanel" aria-selected="false" tabindex="-1" data-layer="rotors">
+                <span class="layer-num">02</span><span class="layer-name"><strong>内收涵道与弯掠桨叶</strong><small>ROTORS · 四个深色环框</small></span><i aria-hidden="true">↗</i>
+              </button>
+              <button type="button" class="layer-tab" id="layerTabKeel" role="tab" aria-controls="layerPanel" aria-selected="false" tabindex="-1" data-layer="keel">
+                <span class="layer-num">03</span><span class="layer-name"><strong>下壳、镜窗与主镜头</strong><small>KEEL · 腰线与橙色镜圈</small></span><i aria-hidden="true">↗</i>
+              </button>
+            </div>
           </div>
-          <div class="next-col">
-            <h3><span class="status-dot orange"></span>还在补的</h3>
-            <ul class="check-list todo">
-              <li><b>真实用户调研</b>：1–2 个真实深访 + 约 10 份问卷；回来后校正画像里的占比与旅程图情绪最低点。</li>
-              <li><b>原型验证</b>：桌面道具模拟 → 视频盲测（交叉 / 遮挡 / 找回）→ 合规范围内小范围测试；记录漏拍时长。</li>
-              <li><b>第一轮草图方案、Prototype 制作与迭代记录</b>；第二轮草图、建模、渲染、展板与排版。</li>
-              <li><b>手写字体到位后的最终课程指南 PDF</b>；以及正式汇报 PPT 与产品视频剪辑。</li>
-            </ul>
+          <div class="layer-stage" id="layerPanel" role="tabpanel" aria-labelledby="layerTabShell">
+            <div class="layer-stage-head"><span id="layerCode">LAYER 01 / SHELL</span><span>ARC-01 · FORM STUDY</span></div>
+            <div class="layer-art">
+              <img class="layer-img is-active" data-layer-img="shell" src="assets/img/layer-shell.webp" width="1580" height="624" alt="弧光外壳分层：瓷白色一体上壳，四个涵道开口与中央脊线">
+              <img class="layer-img" data-layer-img="rotors" src="assets/img/layer-rotors.webp" width="1540" height="655" loading="lazy" alt="弧光内侧分层：四个内收涵道与深色弯掠桨叶">
+              <img class="layer-img" data-layer-img="keel" src="assets/img/layer-keel.webp" width="1490" height="622" loading="lazy" alt="弧光下壳分层：石墨色下壳、镜窗与主镜头">
+            </div>
+            <p class="layer-caption" id="layerCaption">四个涵道与机身共面，中央脊线收腰，前后折面交叠，形成一片连续的白色翼面。</p>
+            <div class="layer-specs">
+              <div><small>外廓宽 / WIDTH</small><strong>415.6<em>mm</em></strong></div>
+              <div><small>外廓长 / LENGTH</small><strong>332.3<em>mm</em></strong></div>
+              <div><small>外廓高 / HEIGHT</small><strong>79.6<em>mm</em></strong></div>
+            </div>
           </div>
         </div>
-        <p class="next-foot">网页内容与数字来自工作区 assets；完整调研出处、口径与局限见调研报告。数据更新：2026-12-15。</p>
+        <details class="ortho-details reveal" id="ortho-details">
+          <summary><span>展开正交三视图与模型口径</span><i aria-hidden="true">＋</i></summary>
+          <div class="ortho-body">
+            <figure><img src="assets/img/ortho-top.webp" width="1400" height="1120" loading="lazy" alt="弧光 ARC-01 俯视正交投影，四个涵道对称分布"><figcaption>俯视 / TOP</figcaption></figure>
+            <figure><img src="assets/img/ortho-front.webp" width="1760" height="339" loading="lazy" alt="弧光 ARC-01 正视正交投影，橙环镜组居中"><figcaption>正视 / FRONT</figcaption></figure>
+            <figure><img src="assets/img/ortho-side.webp" width="1500" height="361" loading="lazy" alt="弧光 ARC-01 侧视正交投影，薄翼流线轮廓"><figcaption>侧视 / SIDE</figcaption></figure>
+            <p>同一外观模型的正交投影，等比例缩放。外廓尺寸 <strong>415.6 × 332.3 × 79.6 mm</strong> 为单一外观模型的外包框；未作结构设计、气动计算或量产验证。工程记录：Arachne 0.3.0 · 23 个网格 / 524,868 个顶点 / 15 套 PBR 材质。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================= 04 RELAY ================= -->
+    <section class="relay" id="relay" aria-labelledby="relay-title">
+      <div class="relay-hero">
+        <img src="assets/gallery/a16.webp" width="1800" height="1012" alt="" aria-hidden="true">
+        <div class="relay-hero-shade" aria-hidden="true"></div>
+        <div class="container relay-hero-inner">
+          <p class="eyebrow eyebrow-light reveal"><span>04</span><span>RELAY SYSTEM</span><span class="eyebrow-zh">接力系统 · 机制与验证</span></p>
+          <h2 id="relay-title" class="relay-hand reveal">换机，不换镜头里的你。</h2>
+          <p class="relay-lead reveal" style="--delay:.1s">车队换人领骑，镜头要跟谁？主拍机需要换电，谁来接拍？弧光把这两件事分开：<strong>换人由拍摄负责人确认；换机时，两架飞机先对准同一位骑手。</strong></p>
+          <p class="relay-credit reveal" style="--delay:.18s"><span class="mono">A16 · 云端编队</span>接力概念的 AI 生成想象示意，非实机编队验证。</p>
+        </div>
+      </div>
+
+      <div class="relay-body">
+        <div class="container">
+          <div class="role-grid">
+            <article class="role-card reveal" style="--role:#ff956f">
+              <div class="role-top"><span class="role-en">RELAY</span><span class="role-dot"></span></div>
+              <h3>主拍机</h3><p>唯一主视频流，持续跟拍当前指定的 MAIN 骑手。</p>
+              <span class="role-note">在接力中守住主画面</span>
+            </article>
+            <article class="role-card reveal" style="--role:#75d9ee;--delay:.05s">
+              <div class="role-top"><span class="role-en">FREE_BACKUP</span><span class="role-dot"></span></div>
+              <h3>备份机</h3><p>高电待命，SoC ≥ 50% 才算合格；主拍电量低时接班。</p>
+              <span class="role-note">飞得稳之前，先留足余量</span>
+            </article>
+            <article class="role-card reveal" style="--role:#b8a5ff;--delay:.1s">
+              <div class="role-top"><span class="role-en">FREE_HIGHLIGHT</span><span class="role-dot"></span></div>
+              <h3>抓拍机</h3><p>优先拍次目标；预调度时冻结，够电转备份，否则回充。</p>
+              <span class="role-note">可以补镜头，也可以让位</span>
+            </article>
+            <article class="role-card reveal" style="--role:#ffd27a;--delay:.15s">
+              <div class="role-top"><span class="role-en">MOBILE BASE</span><span class="role-dot"></span></div>
+              <h3>保障车</h3><p>随队移动的巢：起降位、换电工位、备用电池与充电位。</p>
+              <span class="role-note">把准备时间带上路</span>
+            </article>
+          </div>
+
+          <div class="protocol reveal">
+            <div class="protocol-title"><span class="micro-label"><i></i>HANDOFF PROTOCOL</span><h3>一次交接，六拍完成。</h3></div>
+            <ol class="protocol-steps">
+              <li><span class="step-num">01</span><div><b>电量触发</b><small>主拍 SoC ≤ 20%</small></div></li>
+              <li><span class="step-num">02</span><div><b>选合格备份</b><small>当前 ≥ 50%，预测接班 ≥ 30%</small></div></li>
+              <li><span class="step-num">03</span><div><b>接近并同拍</b><small>双机同锁同一骑手 0.6 s</small></div></li>
+              <li><span class="step-num">04</span><div><b>原子切流</b><small>主视频流一次交给新主机</small></div></li>
+              <li><span class="step-num">05</span><div><b>原机返航换电</b><small>追移动基站，换电 18 s</small></div></li>
+              <li><span class="step-num">06</span><div><b>再起飞待命</b><small>满电归队，等待下一棒</small></div></li>
+            </ol>
+          </div>
+
+          <!-- real trace replay -->
+          <div class="replay reveal" id="replay">
+            <div class="replay-topline">
+              <div><span class="live-dot"></span><span class="mono">TRACE REPLAY</span><span class="replay-title">基线轨迹回放</span></div>
+              <span class="replay-source">3000.0 s · 虚拟任务 · 每 0.5 s 快照 · 非实飞</span>
+            </div>
+            <div class="replay-hud">
+              <div class="hud-time"><small>虚拟任务时钟 / T+</small><strong id="relayTime">00:00.0</strong></div>
+              <div class="hud-item"><small>任务阶段</small><b id="relayPhase">起飞 · 待锁定</b></div>
+              <div class="hud-item"><small>主拍对象 MAIN</small><b id="relayRider">骑手 A</b></div>
+              <div class="hud-item"><small>当前主机 RELAY</small><b id="relayHost">—</b></div>
+              <div class="hud-item hud-next"><small>距下一次交接</small><b id="relayNext">12:18.3</b></div>
+            </div>
+            <div class="replay-grid">
+              <div class="chart-panel">
+                <div class="chart-head">
+                  <div><h3>三机 SoC 与角色轮转</h3><p>归一化电量 · 参数化消耗 / 回充模型</p></div>
+                  <div class="chart-legend" aria-label="图例">
+                    <span><i style="--dot:#ff956f"></i>U1</span><span><i style="--dot:#75d9ee"></i>U2</span><span><i style="--dot:#b8a5ff"></i>U3</span>
+                  </div>
+                </div>
+                <div class="chart-wrap" id="chartWrap">
+                  <canvas id="relayChart" role="img" aria-label="三机 SoC 随时间变化的折线图。三条线在不同时间接替主拍，交接后旧主机返航、电量回升。">三机 SoC 曲线：U1、U2、U3 在虚拟 3000 秒内轮流接替主拍，共完成四次交接。</canvas>
+                </div>
+                <div class="chart-foot"><span><i class="line-key line-key-trigger"></i>20% 交接触发线</span><span><i class="line-key line-key-backup"></i>50% 合格备份线</span><span class="chart-foot-note">线色只区分飞机身份，不固定代表角色</span></div>
+              </div>
+              <aside class="drone-panel" aria-label="当前时刻三机状态">
+                <h3>此刻的编队</h3>
+                <div class="drone-list" id="droneList">
+                  <article class="drone-card" data-drone="u1" style="--id:#ff956f">
+                    <div class="drone-head"><span class="drone-id">U1</span><span class="drone-state" id="u1State">在巢待命</span></div>
+                    <div class="drone-energy"><strong id="u1Soc">100</strong><small>% SoC</small></div>
+                    <div class="drone-bar"><i id="u1Bar"></i></div>
+                    <div class="drone-foot"><span id="u1Code">NESTED</span><span id="u1Note">尚未起飞</span></div>
+                  </article>
+                  <article class="drone-card" data-drone="u2" style="--id:#75d9ee">
+                    <div class="drone-head"><span class="drone-id">U2</span><span class="drone-state" id="u2State">在巢待命</span></div>
+                    <div class="drone-energy"><strong id="u2Soc">100</strong><small>% SoC</small></div>
+                    <div class="drone-bar"><i id="u2Bar"></i></div>
+                    <div class="drone-foot"><span id="u2Code">NESTED</span><span id="u2Note">尚未起飞</span></div>
+                  </article>
+                  <article class="drone-card" data-drone="u3" style="--id:#b8a5ff">
+                    <div class="drone-head"><span class="drone-id">U3</span><span class="drone-state" id="u3State">在巢待命</span></div>
+                    <div class="drone-energy"><strong id="u3Soc">100</strong><small>% SoC</small></div>
+                    <div class="drone-bar"><i id="u3Bar"></i></div>
+                    <div class="drone-foot"><span id="u3Code">NESTED</span><span id="u3Note">尚未起飞</span></div>
+                  </article>
+                </div>
+                <div class="pool">
+                  <div class="pool-head"><span>备用电池池</span><strong><em id="poolReady">4</em> 就绪 · <em id="poolCharging">0</em> 充电</strong></div>
+                  <div class="pool-cells" id="poolCells" aria-hidden="true"></div>
+                </div>
+                <p class="relay-event" id="relayEvent" aria-live="off"><span>00:00.0</span>等待起飞指令。</p>
+              </aside>
+            </div>
+            <div class="replay-controls">
+              <button type="button" id="relayPlay" class="relay-play" aria-label="播放仿真回放"><i aria-hidden="true">▶</i><span id="relayPlayLabel">播放回放</span></button>
+              <button type="button" id="relayRestart" class="relay-ghost" aria-label="回到回放起点">↺ 从头</button>
+              <div class="speed-switch" role="group" aria-label="回放速度">
+                <span>速度</span><button type="button" data-speed="30">30×</button><button type="button" data-speed="60">60×</button><button type="button" data-speed="120" class="is-active" aria-pressed="true">120×</button><button type="button" data-speed="300">300×</button>
+              </div>
+            </div>
+            <div class="scrubber-row">
+              <label class="visually-hidden" for="relayScrubber">拖动时间轴查看任意时刻的三机状态</label>
+              <input type="range" id="relayScrubber" min="0" max="3000" step="0.1" value="0">
+              <div class="scrubber-meta"><span>T+ 00:00.0</span><span>总时长 50:00.0 · 虚拟秒</span></div>
+            </div>
+            <div class="replay-jumps" aria-label="跳到四次交接时刻">
+              <span>跳到交接</span>
+              <button type="button" data-relay-jump="738.3">H1 <i>U1 → U3</i></button>
+              <button type="button" data-relay-jump="1449.5">H2 <i>U3 → U1</i></button>
+              <button type="button" data-relay-jump="2160.0">H3 <i>U1 → U2</i></button>
+              <button type="button" data-relay-jump="2829.1">H4 <i>U2 → U1</i></button>
+            </div>
+            <p class="replay-footnote"><span class="mono">READ ONLY</span>本回放直接读取原始 <code>baseline_trace.json</code> 的 6,000 条快照，未在浏览器里重新求解。所有数值是二维仿真里的虚拟秒与归一化电量，不是实物电池读数。</p>
+          </div>
+
+          <!-- outcomes -->
+          <div class="outcomes reveal">
+            <div class="outcomes-copy">
+              <p class="micro-label light"><i></i>WHAT THE NUMBERS SAY</p>
+              <h3>画面不断，只是第一问。</h3>
+              <p>基线 3000 秒的虚拟任务里，4 次换机全部成功，平均触发到切流 <strong>1.6 s</strong>、最长 <strong>1.9 s</strong>；自动换电与再起飞 <strong>8 次全部完成</strong>，没有应急返航。自由抓拍累计 2485.4 s，主目标切换 3 次。</p>
+              <p>但真正让规则变好的，是第二个指标——<strong>低冗余时长</strong>：全程录像展开时，没有合格高电备份机的累计时长。</p>
+            </div>
+            <div class="outcome-kpis">
+              <div><strong>100<small>%</small></strong><span>主拍覆盖率</span><em>uncovered_time = 0 s</em></div>
+              <div><strong>0.0<small>s</small></strong><span>低冗余时长</span><em>备份始终有人守</em></div>
+              <div><strong>4<small>/4</small></strong><span>接力交接成功</span><em>平均 1.6 s · 最长 1.9 s</em></div>
+            </div>
+          </div>
+
+          <!-- scenario lab -->
+          <div class="scenario-lab reveal" id="scenarioLab">
+            <div class="scenario-head">
+              <div><p class="micro-label light"><i></i>SCENARIO LAB</p><h3>如果换电变慢，或备电只剩一块？</h3></div>
+              <div class="scenario-tabs" role="tablist" aria-label="选择仿真情景">
+                <button type="button" role="tab" id="scenarioTab-baseline_3000" aria-selected="true" class="is-active" data-scenario="baseline_3000">基线</button>
+                <button type="button" role="tab" aria-selected="false" data-scenario="long_swap_60">换电延长到 60 s</button>
+                <button type="button" role="tab" aria-selected="false" data-scenario="few_spares_1">仅 1 块备电</button>
+              </div>
+            </div>
+            <div class="scenario-panel" id="scenarioPanel" role="tabpanel" aria-labelledby="scenarioTab-baseline_3000">
+              <div class="scenario-desc"><span id="scenarioTag">01 / BASELINE</span><h4 id="scenarioName">换电 18 s · 4 块备电 · 充电 800 s</h4><p id="scenarioNote">规则与参数都在可行区间：画面没有断过，备份也没有出现空窗。</p></div>
+              <div class="scenario-metrics">
+                <div><small>主拍覆盖率</small><strong id="scCover">100%</strong><span id="scCoverHint">画面保持连续</span></div>
+                <div><small>低冗余时长</small><strong id="scRedundancy">0.0 s</strong><span id="scRedHint">合格备份没有空窗</span></div>
+                <div><small>接力交接成功</small><strong id="scHandoff">4 / 4</strong><span id="scHandoffHint">平均延迟 1.6 s</span></div>
+              </div>
+              <div class="scenario-extra"><span id="scExtra">换电 / 再起飞 8 次 · 应急返航 0 次</span><span id="scLatency">最长交接 1.9 s</span></div>
+            </div>
+            <p class="scenario-other">另三种对照情景——基站提速至 9.5 m/s、关闭自由抓拍、放宽严格约束——均为 100% 覆盖、0 s 低冗余。数据来自 <code>scenarios.json</code>。</p>
+          </div>
+
+          <!-- bug story -->
+          <aside class="iteration reveal">
+            <div class="iteration-metric iteration-before">
+              <small>初版 · 2200 s 基线</small>
+              <strong>41.3<em>s</em></strong>
+              <span>第三轮交接前，低冗余时长</span>
+            </div>
+            <div class="iteration-copy">
+              <p class="iteration-tag"><span>BUG</span><i aria-hidden="true">→</i><span>FIX</span></p>
+              <h3>仿真不是给方案盖章，<br>而是替它找出漏洞。</h3>
+              <p>第一次跑 2200 s 时，前两轮正常；到了第三轮交接前，备份机 U2 的电量自然跌到 50% 以下，唯一的第三架却被抓拍任务占着。主机抵达 20% 时没有合格的高电备份，交接只能等待——出现 <strong>41.3 s 低冗余</strong>。</p>
+              <p>修复：在角色平衡里加入 <code>backup_rotate</code>。一旦某架备份机跌破 50%，而另一架已经能守住高电备份位，就立刻让前者返航换电。修复后，最终 3000 s 基线的低冗余回到 <strong>0.0 s</strong>，4 / 4 交接全部成功。</p>
+            </div>
+            <div class="iteration-metric iteration-after">
+              <small>修复后 · 3000 s 基线</small>
+              <strong>0.0<em>s</em></strong>
+              <span>低冗余时长 · 4 / 4 交接成功</span>
+            </div>
+          </aside>
+
+          <div class="boundary reveal">
+            <p class="micro-label light"><i></i>BOUNDARY / 必须说清的边界</p>
+            <div class="boundary-grid">
+              <p><b>这是二维运动学 + 参数化能量模型。</b>路线是人工构造的圆角矩形环路，三架机按简化速度移动。时间、电量、识别与遥测都是虚拟值。</p>
+              <p><b>它不包含：</b>飞控姿态、真实空气动力学、风扰、通信丢包、目标识别误差、避障或真实电池化学。目标坐标由仿真引擎直接给出。</p>
+              <p><b>因此：</b>100% 是当前参数下的算法设计依据，不是实飞可行性结论。实机飞行、自动识别与物理验证仍未开展。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 PROTOTYPE ================= -->
+    <section class="section prototype" id="prototype" aria-labelledby="prototype-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>05</span><span>FLIGHT DECK</span><span class="eyebrow-zh">飞手平板 · 可交互原型</span></p>
+          <div class="section-head-grid">
+            <h2 id="prototype-title">自动负责节律，<br><span class="ink-accent">飞手保留决定</span>。</h2>
+            <p class="section-lead">这是屏幕里的飞手端 <strong>RideFollow Relay · ARC-01 Flight Deck</strong>。它不是一张静态界面图：自动轮转、手动接管、交还自动与镜头预设都能真实点按，所有状态都在同一个浏览器里运行。</p>
+          </div>
+        </header>
+
+        <div class="deck-showcase reveal">
+          <div class="deck-tabs" role="tablist" aria-label="飞手平板工作状态切换">
+            <button type="button" class="deck-tab is-active" id="deckTabAuto" role="tab" aria-selected="true" aria-controls="deckDisplay" data-deck="auto">
+              <span class="deck-tab-num">01</span><span><strong>自动轮转</strong><small>AUTO · U1 主拍 72%</small></span>
+            </button>
+            <button type="button" class="deck-tab" id="deckTabHandoff" role="tab" aria-selected="false" aria-controls="deckDisplay" tabindex="-1" data-deck="handoff">
+              <span class="deck-tab-num">02</span><span><strong>交接进行中</strong><small>SYNC · U1 低电 19%</small></span>
+            </button>
+            <button type="button" class="deck-tab" id="deckTabTakeover" role="tab" aria-selected="false" aria-controls="deckDisplay" tabindex="-1" data-deck="takeover">
+              <span class="deck-tab-num">03</span><span><strong>飞手接管</strong><small>MANUAL · U2 手动 91%</small></span>
+            </button>
+          </div>
+          <div class="deck-frame" id="deckDisplay" role="tabpanel" aria-labelledby="deckTabAuto" tabindex="0">
+            <div class="deck-screen">
+              <img class="deck-img is-active" data-deck-img="auto" src="assets/img/flightdeck-auto.webp" width="1800" height="1170" alt="飞手平板自动轮转状态：ARC-01 机载第一人称月夜海岸跟拍，右侧 U1 主拍 72%，U2 备份 91%，U3 花絮 64%，自动调度 ON">
+              <img class="deck-img" data-deck-img="handoff" src="assets/img/flightdeck-handoff.webp" width="1800" height="1170" loading="lazy" alt="飞手平板交接状态：U1 电量降至 19%，U2 主画面同步中，交接进度横幅显示校准 60%">
+              <img class="deck-img" data-deck-img="takeover" src="assets/img/flightdeck-takeover.webp" width="1800" height="1170" loading="lazy" alt="飞手平板飞手接管状态：U2 被手动接管，卡片黑底高亮，白底横幅提示自动调度暂挂">
+              <span class="deck-livebadge"><i></i>INTERACTIVE PROTOTYPE</span>
+            </div>
+            <div class="deck-readout">
+              <div class="deck-readout-copy">
+                <span class="deck-state-label" id="deckLabel">AUTO / 自动轮转</span>
+                <h3 id="deckTitle">三机各在其位，<br class="deck-break">主画面持续供给。</h3>
+                <p id="deckText">U1 主拍 72%，U2 备份 91%，U3 抓拍 64%。在自动态点选另一架飞机只会“预选”它：实心 PIP 与黑底激活卡片仍属于真正的当前主机，直到飞手按下接管。</p>
+              </div>
+              <div class="deck-actions">
+                <a class="btn btn-orange" href="flightdeck/index.html" target="_blank" rel="noopener"><span>亲自打开飞手平板</span><i aria-hidden="true">↗</i></a>
+                <p>完整交互 · 离线可运行 · 推荐桌面或平板宽度</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deck-features">
+          <article class="reveal"><span class="feature-key"><kbd>H</kbd></span><h3>一键交接演示</h3><p>约 1.6 秒实跑：U1 到 19%，U2 显示 SYNC 并接管主画面，U1 转为 RETURN 回充整备。</p></article>
+          <article class="reveal" style="--delay:.07s"><span class="feature-key"><kbd>T</kbd><kbd>R</kbd></span><h3>接管与交还</h3><p>接管后自动调度暂挂、计时与充放电暂停；可换机接管，也可交还接管前的自动主机。</p></article>
+          <article class="reveal" style="--delay:.14s"><span class="feature-key"><span class="lens-icon">◉</span></span><h3>四种镜头预设</h3><p>侧跟 28mm、拉远 24mm、环绕 35mm、低机位 24mm——在同一张概念画面里演示取景变化。</p></article>
+          <article class="reveal" style="--delay:.21s"><span class="feature-key"><span class="honest-icon">!</span></span><h3>边界写在明处</h3><p>不连接真实飞行器，不发控制指令。主画面为机载视角概念图，遥测、延迟与能量数值均为演示。</p></article>
+        </div>
+        <p class="prototype-footnote reveal">界面原型由独立目录 <code>output/飞手平板/</code> 同步为本站内快照 <code>flightdeck/</code>，两处均可离线打开。它展示的是 <strong>飞手端界面概念与交互</strong>，不等于飞控或自动识别算法已实现。</p>
+      </div>
+    </section>
+
+    <!-- ================= 06 GALLERY ================= -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="gallery-head reveal">
+          <p class="eyebrow eyebrow-light"><span>06</span><span>SKY GAZE</span><span class="eyebrow-zh">天穹之眼 · 概念图库</span></p>
+          <div class="gallery-head-row">
+            <h2 id="gallery-title">同一副机身，<br><span>三十帧光</span>。</h2>
+            <p>《天穹之眼》把弧光放进云海、峡谷、雪线、霓虹与赛道。A 系列 17 张以真实 ARC-01 模型的定向机位为底稿，再由 Seedream 5.5 补全环境与光线；B 系列 13 张换到天空的视点，看骑手与车队。全部为 <strong>AI 生成概念视觉</strong>，不是实拍、试飞或真实赛事。</p>
+          </div>
+        </header>
+
+        <div class="gallery-toolbar reveal">
+          <div class="filter-group" role="group" aria-label="筛选图库">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">全部 <span>30</span></button>
+            <button type="button" class="filter-btn" data-filter="a" aria-pressed="false"><i class="series-dot series-a"></i>A 系列 · 飞行姿态 <span>17</span></button>
+            <button type="button" class="filter-btn" data-filter="b" aria-pressed="false"><i class="series-dot series-b"></i>B 系列 · 天空之眼 <span>13</span></button>
+          </div>
+          <p class="gallery-tip" id="galleryCount">点开任意一帧，查看大图与机位说明。</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <noscript><p class="gallery-noscript">图库筛选与大图浏览需要启用 JavaScript；也可以直接打开 <code>output/运行图/弧光 ARC-01｜天穹之眼/画廊.html</code>。</p></noscript>
+        <p class="gallery-end reveal"><span class="mono">END OF COLLECTION</span>A 系列：真实模型实时视口底稿 → 图生图 ｜ B 系列：AI 文生图概念场景 ｜ 共 30 帧 · 统一 16:9</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <b>RideFollow</b> — 让镜头只跟着你选的那一个。
-        <p>张宇旋 · 学号 202419032028 · 工业设计2401<br>武汉科技大学 · 设计思维个人作业 · 阶段稿 v1（2026-12-15）</p>
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="about">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-signature">
+          <p class="micro-label light"><i></i>RIDEFOLLOW RELAY / ARC-01</p>
+          <p class="footer-big">把下一架的准备，<br>放到<span>原机离开之前</span>。</p>
+          <p class="footer-desc">从小组研究、个人选题到产品概念、算法仿真与界面原型——这是一份让过程可见的设计思维个人课程设计。</p>
+        </div>
+        <div class="footer-col">
+          <h3>继续探索</h3>
+          <a href="#seeing">01 看见问题</a>
+          <a href="#relay">04 接力与仿真回放</a>
+          <a href="#prototype">05 飞手平板</a>
+          <a href="flightdeck/index.html" target="_blank" rel="noopener">打开可交互原型 ↗</a>
+        </div>
+        <div class="footer-col footer-col-meta">
+          <h3>课程设计档案</h3>
+          <p><b>张宇旋</b> · 工业设计 2401</p>
+          <p>武汉科技大学 · 艺术与设计学院</p>
+          <p>设计思维 · 个人作业终极版 / 任务 31</p>
+          <p class="version">ARC-01 · WEB v2.0 / Phase 1 · 2026.12.17</p>
+        </div>
       </div>
-      <div>
-        <p>《设计思维》课程 · 个人项目 B2.1 骑行与旅行跟拍</p>
-        <p><a href="#top">回到顶部 ↑</a></p>
+      <div class="footer-boundary">
+        <h3>口径与边界</h3>
+        <div>
+          <p><b>研究</b> 用户画像、旅程曲线与情绪低点为课程情境推演；场景票数来自课程评选，不是用户比例或问卷评分。</p>
+          <p><b>造型</b> 弧光为外观概念模型；分层与三视图只说明造型组成，不代表内部机械、气动性能或可制造性。</p>
+          <p><b>验证</b> 100% 主拍覆盖、0.0 s 低冗余等指标均来自 3000 s 二维虚拟仿真，不是实机测试。实机飞行、自动识别与物理验证尚未开展。</p>
+          <p><b>原型与图像</b> 飞手平板为概念交互原型，不控制真实飞行器；所有配图均为 AI 生成概念视觉，非实拍、试飞或真实赛事记录。</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 张宇旋 · 设计思维个人课程设计</span>
+        <span>无第三方运行时依赖 · 字体与图片全部本地加载 · 不收集访问数据</span>
+        <a href="#top">回到顶部 ↑</a>
       </div>
     </div>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="查看大图">
-    <div class="lightbox-inner">
-      <img id="lightboxImg" alt="">
-      <div class="lightbox-bar">
-        <span id="lightboxCap"></span>
-        <button class="lightbox-close" type="button" id="lightboxClose">关闭 ×</button>
+  <!-- ================= GALLERY LIGHTBOX ================= -->
+  <dialog class="lightbox" id="galleryDialog" aria-labelledby="lbTitle">
+    <div class="lb-shell">
+      <button class="lb-close" id="lbClose" type="button" aria-label="关闭大图">×</button>
+      <figure class="lb-figure">
+        <button class="lb-arrow lb-prev" id="lbPrev" type="button" aria-label="上一张">←</button>
+        <img id="lbImage" src="" alt="">
+        <button class="lb-arrow lb-next" id="lbNext" type="button" aria-label="下一张">→</button>
+      </figure>
+      <div class="lb-info">
+        <div class="lb-meta"><span class="lb-code" id="lbCode">A01</span><span class="lb-series" id="lbSeries">A 系列 · 飞行姿态</span><span class="lb-counter" id="lbCounter">01 / 30</span></div>
+        <div class="lb-text">
+          <div><h3 id="lbTitle">破晓启航</h3><p class="lb-scene" id="lbScene">黎明 · 云海之上</p></div>
+          <p class="lb-desc" id="lbDesc"></p>
+        </div>
+        <div class="lb-bottom"><div class="lb-tags" id="lbTags"></div><span class="lb-boundary">AI 生成概念图 · 非实拍</span></div>
       </div>
     </div>
   </dialog>
 
-  <script src="app.js"></script>
+  <script src="gallery-data.js" defer></script>
+  <script src="assets/data/relay-data.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
-﻿# AI 智能硬件 · 跨场景调研
+# AI 智能硬件 · 跨场景调研
 
 [查看线上展站](https://zhang-yvxuan.github.io/Design-Thinking/)
+
+[个人项目：弧光 ARC-01 · 骑行接力跟拍系统](https://zhang-yvxuan.github.io/Design-Thinking/personal/)
 
 设计思维课程成果，分四页浏览：
 

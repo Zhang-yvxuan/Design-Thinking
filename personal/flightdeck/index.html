@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090b">
+  <title>RideFollow Relay · ARC-01 FLIGHT DECK 飞手平板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="backdrop" aria-hidden="true">
+      <div class="backdrop-grid"></div>
+      <div class="backdrop-glow"></div>
+      <div class="backdrop-word">ARC-01</div>
+      <div class="backdrop-vignette"></div>
+    </div>
+
+    <div class="stage-meta">
+      <div class="stage-title"><b>RIDEFOLLOW RELAY</b><span class="stage-sep">/</span><span>ARC-01 FLEET</span><span class="stage-sep">/</span><span>FLIGHT DECK · 飞手平板</span></div>
+      <div class="stage-note">NOIR / ICE EDITION · 黑银为骨 · 冷暖自然光点睛 · 可点按体验</div>
+    </div>
+
+    <div class="tablet-wrap">
+      <div class="tablet-shadow" aria-hidden="true"></div>
+      <div class="tablet">
+        <div class="bezel-camera" aria-hidden="true"></div>
+        <div class="bezel-sensor" aria-hidden="true"></div>
+        <div class="screen" id="screen">
+          <!-- top bar -->
+          <header class="topbar">
+            <div class="brand">
+              <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 44 44" fill="none">
+                  <circle cx="11" cy="11" r="6.4"/><circle cx="33" cy="11" r="6.4"/>
+                  <circle cx="11" cy="33" r="6.4"/><circle cx="33" cy="33" r="6.4"/>
+                  <path d="M15.5 18L22 22.4L28.5 18M15.5 26L22 22.4L28.5 26"/>
+                  <circle cx="22" cy="22.4" r="2.4" class="brand-core"/>
+                </svg>
+              </div>
+              <div class="brand-copy">
+                <div class="brand-name">RideFollow <em>Relay</em><span class="brand-ver">ARC-01</span></div>
+                <div class="brand-sub">三机轮转跟拍 · 飞手端 FLIGHT DECK</div>
+              </div>
+            </div>
+
+            <div class="mission">
+              <div class="mission-small">ACTIVE MISSION · 当前任务</div>
+              <div class="mission-title"><span class="status-dot"></span>滨江夜线 <span class="mission-slash">/</span> 月下追拍 <span class="mission-pill">MAIN · 公路骑手 01</span></div>
+            </div>
+
+            <div class="top-status">
+              <div class="link-state"><span class="signal-bars"><i></i><i></i><i></i><i></i></span><div><b>5.8 GHz</b><span>图传链路 · 38 ms</span></div></div>
+              <div class="top-divider"></div>
+              <div class="clock"><b id="clock">21:42:18</b><span>UTC+08 · 飞行日</span></div>
+              <div class="top-divider"></div>
+              <div class="top-battery"><span class="battery-glyph"><i style="width:82%"></i></span><div><b>82%</b><span>平板电量</span></div></div>
+            </div>
+          </header>
+
+          <!-- main -->
+          <div class="screen-body">
+            <section class="feed-panel" id="feedPanel" aria-label="主机跟拍画面">
+              <div class="feed-scene" id="feedScene">
+                <img src="assets/arc01-hero.jpg" alt="机载第一人称低空跟拍视角：月夜海岸高架公路上，一位黑衣公路骑手向前骑行，暖金路灯与冷蓝水光在湿沥青上反射，画面中不出现无人机" class="feed-image">
+                <div class="feed-tint"></div>
+                <div class="feed-vignette"></div>
+
+                <div class="track-box" id="trackBox" aria-hidden="true">
+                  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+                  <div class="track-label"><span class="track-dot"></span>MAIN LOCK <b>ID-01 · 陆</b></div>
+                  <div class="track-offset">TRK 98% · Δ 0.4 m</div>
+                </div>
+
+                <div class="reticle" aria-hidden="true"><i></i><i></i><span></span></div>
+              </div>
+
+              <div class="feed-top">
+                <div class="feed-live"><span class="live-dot"></span><b id="feedRole">U1 · RELAY</b><span class="feed-divider"></span><span id="feedStatus">主机跟拍 · ON AIR</span></div>
+                <div class="feed-tech"><span>4K</span><i></i><span>60 FPS</span><i></i><span>H.265</span><i></i><span class="rec-inline">REC <b id="recTime">00:42:18</b></span></div>
+              </div>
+
+              <div class="frame-corners" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+
+              <div class="gimbal-readout"><span>云台</span><b>+2.4°</b><span class="readout-sep">/</span><span>等效焦距</span><b id="gimbalMm">28 mm</b></div>
+
+              <div class="pip-strip" aria-label="三机目标选择：实心高亮为当前主画面信源，描边为已选接管目标">
+                <button class="pip active" data-drone="U1" type="button"><span class="pip-role">U1</span><span class="pip-state">RELAY</span><i></i></button>
+                <button class="pip" data-drone="U2" type="button"><span class="pip-role">U2</span><span class="pip-state">BACKUP</span><i></i></button>
+                <button class="pip" data-drone="U3" type="button"><span class="pip-role">U3</span><span class="pip-state">HIGHLIGHT</span><i></i></button>
+              </div>
+
+              <div class="feed-bottom">
+                <div class="feed-target">
+                  <div class="target-label">CURRENT SHOT · 当前镜头</div>
+                  <div class="target-name"><span class="target-accent"></span>侧后方低机位追拍 <span class="target-en">SIDE / LOW CHASE</span></div>
+                </div>
+                <div class="feed-telemetry">
+                  <div><span>高度</span><b>12.4 <small>m</small></b></div>
+                  <div><span>地速</span><b>8.6 <small>m/s</small></b></div>
+                  <div><span>跟拍距</span><b>18.2 <small>m</small></b></div>
+                </div>
+              </div>
+
+              <div class="feed-mask-banner" id="feedBanner" hidden>
+                <div class="banner-pulse"></div>
+                <div class="banner-copy"><b id="bannerTitle">主视频流转交中</b><span id="bannerText">U1 → U2 · 自动校准 60%</span></div>
+                <div class="banner-progress"><i id="bannerBar"></i></div>
+              </div>
+            </section>
+
+            <aside class="side-panel">
+              <div class="panel-heading">
+                <div><span class="eyebrow">FLEET / 三机编队</span><h2>编队态势</h2></div>
+                <button class="toggle-pill on" id="autoToggle" type="button" aria-pressed="true"><span class="toggle-knob"></span><span id="autoToggleText">自动调度 ON</span></button>
+              </div>
+
+              <div class="fleet" id="fleet"><!-- cards injected by app.js --></div>
+
+              <section class="cycle-card" aria-label="轮转节律">
+                <div class="cycle-head">
+                  <div><span class="eyebrow">RELAY CYCLE / 轮转节律</span><h3>下一次交接 <span id="cycleHint">预计 02:18 后</span></h3></div>
+                  <span class="cycle-badge" id="cycleBadge"><i></i>轮次 01</span>
+                </div>
+                <div class="cycle-body">
+                  <div class="ring-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" class="ring-svg">
+                      <defs>
+                        <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#f8fdff"/><stop offset="55%" stop-color="#9fdcff"/><stop offset="100%" stop-color="#43b7f4"/>
+                        </linearGradient>
+                      </defs>
+                      <circle cx="60" cy="60" r="46" class="ring-track"/>
+                      <circle cx="60" cy="60" r="46" class="ring-progress" id="ringProgress"/>
+                    </svg>
+                    <div class="ring-center"><b id="ringSoc">72</b><span>U1 SoC %</span></div>
+                  </div>
+                  <div class="cycle-stats">
+                    <div class="stat-row"><span>交接触发阈值</span><b>20%</b></div>
+                    <div class="stat-row"><span>接管响应</span><b>≤ 30 ms</b></div>
+                    <div class="stat-row"><span>覆盖缺口</span><b class="good">0.0 s</b></div>
+                    <div class="cycle-track" aria-label="当前主机已消耗的可用电量进度：从 0% 到交接阈值 100%"><span class="track-fill" id="cycleFill"></span><span class="track-mark m1">0%</span><span class="track-mark m2">50%</span><span class="track-mark m3">100%</span></div>
+                  </div>
+                </div>
+                <div class="pool-row">
+                  <div class="pool-label"><span class="eyebrow">SMART BATTERY POOL</span><b>电池池 <em id="poolCount">4 / 6</em> 就绪</b></div>
+                  <div class="pool-cells" id="poolCells" aria-hidden="true">
+                    <span class="cell ready"></span><span class="cell ready"></span><span class="cell hot"></span><span class="cell ready"></span><span class="cell charging"></span><span class="cell ready"></span>
+                  </div>
+                  <div class="base-link"><span class="base-icon">▰</span><span>基站车 · 跟随时速 <b>8.6 m/s</b></span></div>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+          <!-- command bar -->
+          <footer class="command-bar">
+            <div class="presets">
+              <span class="eyebrow">LENS PRESET / 镜头</span>
+              <div class="preset-row" id="presetRow">
+                <button class="preset active" data-preset="侧后方追拍" type="button">侧跟 <small>28mm</small></button>
+                <button class="preset" data-preset="拉远全景" type="button">拉远 <small>24mm</small></button>
+                <button class="preset" data-preset="环绕侧拍" type="button">环绕 <small>35mm</small></button>
+                <button class="preset" data-preset="低机位仰拍" type="button">低机位 <small>24mm</small></button>
+              </div>
+            </div>
+
+            <div class="command-actions">
+              <button class="btn ghost" id="handoffBtn" type="button"><span class="btn-key">H</span>触发交接演示</button>
+              <button class="btn primary" id="takeoverBtn" type="button"><span class="btn-key">T</span><span id="takeoverText">接管所选机 U1</span></button>
+              <button class="btn ghost soft" id="releaseBtn" type="button"><span class="btn-key">R</span>交还自动</button>
+              <button class="btn ghost tiny" id="resetBtn" type="button" title="复位演示状态">复位</button>
+            </div>
+          </footer>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-footer">
+      <span><i class="foot-dot"></i>飞手拥有最高优先级：可随时接管任一无人机；自动调度在接管期间暂停</span>
+      <span class="foot-right">CONCEPT PROTOTYPE · 不连接真实飞行器</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
